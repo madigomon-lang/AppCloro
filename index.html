@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CloroSeguro</title>
+    <link rel="manifest" href="manifest.json">
+    <script>
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('sw.js');
+      }
+    </script>
+    <style>
+        body { font-family: sans-serif; background: #f4f7f6; padding: 20px; color: #333; }
+        .card { background: white; padding: 20px; border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); max-width: 400px; margin: auto; }
+        h2 { color: #0056b3; text-align: center; }
+        label { display: block; margin-top: 15px; font-weight: bold; }
+        select, input { width: 100%; padding: 12px; margin-top: 5px; border: 1px solid #ddd; border-radius: 8px; box-sizing: border-box; font-size: 16px; }
+        .result-box { margin-top: 20px; padding: 15px; background: #e7f3ff; border-left: 5px solid #0056b3; border-radius: 5px; }
+        .warning { background: #ffeb3b; padding: 10px; border-radius: 8px; margin-top: 20px; font-size: 0.9em; border: 1px solid #fbc02d; }
+        .danger { background: #ffebee; color: #c62828; padding: 10px; border-radius: 8px; margin-top: 10px; font-weight: bold; text-align: center; border: 1px solid #c62828; }
+        button { width: 100%; background: #0056b3; color: white; border: none; padding: 15px; border-radius: 8px; margin-top: 20px; font-size: 18px; cursor: pointer; }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>🧪 CloroSeguro</h2>
+    <label>Concentración del cloro (%)</label>
+    <input type="number" id="concentracionCloro" value="5.25" step="0.1">
+    <label>¿Qué vas a desinfectar?</label>
+    <select id="ppmDeseada">
+        <option value="200">Vajilla / Alimentos (200 ppm)</option>
+        <option value="1000" selected>Pisos y Paredes (1000 ppm)</option>
+        <option value="5000">Baños / Áreas Críticas (5000 ppm)</option>
+    </select>
+    <label>Cantidad de agua (Litros)</label>
+    <input type="number" id="litrosAgua" value="10">
+    <button onclick="calcular()">Calcular Mezcla</button>
+    <div id="resultado" class="result-box" style="display:none;">
+        <strong>Resultado:</strong> <br>
+        Añada <span id="mlCloro" style="font-size: 1.5em; color: #0056b3;">0</span> ml de cloro.
+    </div>
+    <div class="danger">🚫 NUNCA mezclar con otros químicos.</div>
+</div>
+<script>
+    function calcular() {
+        const c1 = parseFloat(document.getElementById('concentracionCloro').value);
+        const c2 = parseFloat(document.getElementById('ppmDeseada').value);
+        const v2 = parseFloat(document.getElementById('litrosAgua').value);
+        const ml = (c2 * v2) / (10 * c1);
+        document.getElementById('mlCloro').innerText = ml.toFixed(1);
+        document.getElementById('resultado').style.display = 'block';
+    }
+</script>
+</body>
+</html>
